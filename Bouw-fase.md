@@ -122,6 +122,13 @@ export class DetailsComponent {
 
 <img width="638" alt="Scherm­afbeelding 2024-02-07 om 13 15 44" src="https://github.com/JalalToufik/Angular-app/assets/112856590/bec1d676-3a2e-4a8b-9932-27350518364e">
 
+`housingLocation.ts`
+![image](https://github.com/JalalToufik/Angular-app/assets/112856590/9cb7c6ab-e59a-4019-8aac-a1e35c7a1b29)
+
+`housing.service.s`
+
+
+
 * Tenslotte ben ik de article gaan opzetten en stylen en nu is de detailpage dynamisch!
 
 ```
