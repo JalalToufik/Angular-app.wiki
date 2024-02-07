@@ -13,9 +13,10 @@
 
 ### 1. Installatie framework - Angular
 
-* Ik ben begonnen met het installeren door deze command in te voeren `npx install -g @angular/cli` vervolgens folder aanmaken `cd homes-app` en dan `npm install`.
+* Ik ben begonnen met het installeren door deze command in te voeren `npx install -g @angular/cli` vervolgens folder aanmaken `cd my-app` en dan `npm install`.
 
-![image](https://github.com/JalalToufik/Abovo/assets/112856590/9c5e3475-dd22-4b6d-a0f7-5dda1bd77eb8)
+![image](https://github.com/JalalToufik/Angular-app/assets/112856590/002dbbc4-873a-46bd-963e-184a52f1b7c6)
+
 
 
 ### 2. Bouwen van component
