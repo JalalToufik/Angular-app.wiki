@@ -116,5 +116,8 @@ export class DetailsComponent {
      }
 ```
 
+![image](https://github.com/JalalToufik/Angular-app/assets/112856590/62a2ccdf-483e-47f9-9588-b02cc30edecf)
+
+
 
 
