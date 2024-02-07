@@ -2,9 +2,6 @@
 
 ## Angular Tutorial
 
-![image](https://github.com/JalalToufik/Abovo/assets/112856590/ac0b23fb-e5b3-45de-923a-4c5d2b4e270c)
-
-
 * Mijn eerste opdracht is het volgen van de basis Angular tutorial. Hier ben ik de stappen gaan volgen bij het installeren en het opzetten van een Angular omgeving. Dit is wat ik ga leren met deze [tutorial](https://www.youtube.com/watch?v=xAT0lHYhHMY&list=TLPQMDUwMjIwMjR5499RQNlL8A&index=2&ab_channel=Angular): 
 
 1. Het ontwikkelen van een applicatie met Angular CLI.
@@ -199,6 +196,33 @@ export class DetailsComponent {
 <img width="362" alt="Scherm­afbeelding 2024-02-07 om 14 57 58" src="https://github.com/JalalToufik/Angular-app/assets/112856590/59196178-7fa5-49c5-b593-abc0a2b863aa">
 <img width="423" alt="Scherm­afbeelding 2024-02-07 om 14 58 11" src="https://github.com/JalalToufik/Angular-app/assets/112856590/ef62706e-5c77-45bc-85ee-32da59a5ed55">
 
+### 5. Opbouw van HTTP request 
+
+* Eerst installeren we json-server met `npm install -g json-server`, daarna maken we een json-file aan waarin we de data verplaatsen `touch db.json` vervolgens na de data goed is overgezet kunnen we de url ophalen door `json-server --watch db.json `.
+
+<img width="576" alt="Scherm­afbeelding 2024-02-07 om 16 21 53" src="https://github.com/JalalToufik/Angular-app/assets/112856590/f1bc23af-9570-4cc9-baab-3d40d0d33156">
+
+* Wrapping de fetch-call in een service: 
+
+```
+  url = 'http://localhost:3000/locations'
+
+  async getAllHousingLocations(): Promise<HousingLocation[]> {
+    const data = await fetch(this.url); 
+    return await data.json() ?? []; 
+  }
+```
+
+* Nieuwe parameter in `home.component.ts`:
+
+```
+  constructor() {
+    this.housingService.getAllHousingLocations().then((housingLocationList: HousingLocation[]) => {
+      this.housingLocationList = housingLocationList;
+    });
+    
+  }
+```
 
 
 
