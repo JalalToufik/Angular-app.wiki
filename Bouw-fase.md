@@ -156,5 +156,19 @@ export class DetailsComponent {
 
 ![image](https://github.com/JalalToufik/Angular-app/assets/112856590/cad67402-1716-4f3b-aebf-526e68ecfcd8)
 
+### 4. Bouwen van formulier 
+
+* In de Detailpage bouw ik ook een formulier waarbij de gebruiker kan aanmelden, voor het gewenste huisje.
+
+* Hiervoor bouw ik een `FormGroup` om de data te vertegenwoordigen die we willen verzamelen:
+
+```
+  applyForm = new FormGroup({
+    firstName: new FormControl(''),   
+    lastname: new FormControl(''),
+    email: new FormControl('')
+  }); 
+```
+
 
 
