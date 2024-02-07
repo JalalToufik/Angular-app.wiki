@@ -1,0 +1,119 @@
+- Bij Abovo werken wij in sprints van 2 weken, ik zal eerst beginnen met het leren kennen van de framework Angular die zij voornamelijk gebruiken bij elk project. Hierin zal ik ook de komende tijd mee bezig zijn.
+
+## Angular Tutorial
+
+![image](https://github.com/JalalToufik/Abovo/assets/112856590/ac0b23fb-e5b3-45de-923a-4c5d2b4e270c)
+
+
+* Mijn eerste opdracht is het volgen van de basis Angular tutorial. Hier ben ik de stappen gaan volgen bij het installeren en het opzetten van een Angular omgeving. Dit is wat ik ga leren met deze [tutorial](https://www.youtube.com/watch?v=xAT0lHYhHMY&list=TLPQMDUwMjIwMjR5499RQNlL8A&index=2&ab_channel=Angular): 
+
+1. Het ontwikkelen van een applicatie met Angular CLI.
+2. Het bouwen van componenten en routes in TS.
+3. Het gebruiken van services en het maken van een HTTP-requests.
+
+### 1. Installatie framework - Angular
+
+* Ik ben begonnen met het installeren door deze command in te voeren `npx install -g @angular/cli`
+
+![image](https://github.com/JalalToufik/Abovo/assets/112856590/9c5e3475-dd22-4b6d-a0f7-5dda1bd77eb8)
+
+
+### 2. Bouwen van component
+
+* Na de installatie ben ik mijn eerste component gaan maken in TypeScript. Dit ging net iets anders dan ik gewend ben. Dit kan door in de terminal deze command in te voeren `npx ng generate component Home --standalone --inline-template`. 
+
+```
+import {Component} from '@angular/core';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [],
+  template: `
+    <h1>Home</h1>
+  `,
+  styleUrls: ['./app.component.css'],
+})
+export class AppComponent {
+  title = 'Home';
+}
+```
+### 2. Angular Routes maken
+
+* In `app.routes` maken we een path aan waarbij we de HomeComponent exporteren.
+
+
+![image](https://github.com/JalalToufik/Abovo/assets/112856590/b1b3000e-2878-4c90-831f-cb36b3383c7f)
+
+
+```
+export const routes: Routes = [    
+    {
+        path: '',
+        component: HomeComponent, 
+        title: 'Home Page',
+    }
+];
+``` 
+
+* Daarna importeren wij de route in `app.component.ts`, doormiddel `import { RouterOutlet } from '@angular/router';`
+* Vervolgens voeg je hem bij imports toe `imports: [ HomeComponent, RouterOutlet],`
+* Tenslotte maak je in de template `<router-outlet></router-outlet>` aan.
+
+![image](https://github.com/JalalToufik/Abovo/assets/112856590/941fa639-4a67-4c71-903e-015e43a8bd7c)
+
+
+### 3. Detail-page aanmaken
+
+* Om een detail-page aan te maken, voor de de commando `npx  ng g c details --standalone --inline-template` in (NG = "Angular CLI" / G = "Generate" / C= "Component" / Details= "Naam" / Standalone= "Toont aan dat het een standAlone component is" / Inline-template= "Maakt een template property voor de component aan". Nu maakt hij zelf een mapje aan zoals hieronder: 
+
+![image](https://github.com/JalalToufik/Abovo/assets/112856590/4cf0a932-2889-4ec1-8ec6-6b39b97a6f2b)
+
+* Daarna maken we de route aan in `app.routes.ts`:
+
+```
+    {
+        path: 'details',
+        component: DetailsComponent,
+        title: 'Details Page'
+    }
+```
+
+* Nu moeten we het importen `RouterModule` in het component waar we de koppeling willen maken naar de detailpage. Met **RouterLink** kan ik een <a> attribuut gebruiken.
+
+```
+      <a routerLink="details">Learn more</a>
+```
+* Volgende stap is dat de geklikte link wel specifiek de gewenste detailpagina moet tonen. Dit doe je door in routeLink een ID te geven met `housingLocation`. 
+
+```
+       <a [routerLink]="['/details', housingLocation.id]">Learn more</a>
+```
+
+* In de map `Routes.ts` voegen we dit ook toe in de path: 
+
+```
+    {
+        path: 'details/:id ',
+        component: DetailsComponent,
+        title: 'Details Page'
+    }
+```
+
+* Nu moeten we Route parameters aanmaken, dit heb ik gedaan in de detail-component:
+
+```
+template: `<p>details works! {{ housingLocationId }}</p>`,
+```
+```
+export class DetailsComponent {
+         route: ActivatedRoute = inject(ActivatedRoute);
+         housingLocationId = -1;
+         constructor() {
+             this.housingLocationId = Number(this.route.snapshot.params['id']);
+         }
+     }
+```
+
+
+
