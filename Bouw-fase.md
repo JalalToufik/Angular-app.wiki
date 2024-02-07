@@ -118,6 +118,33 @@ export class DetailsComponent {
 
 ![image](https://github.com/JalalToufik/Angular-app/assets/112856590/62a2ccdf-483e-47f9-9588-b02cc30edecf)
 
+* Vervolgens willen we de data ophalen doormiddel `Inject` te gebruiken aangezien we de data in het mapje `Housing.service.ts` hebben opgeslagen. Dit zijn de voordelen ervan:
+
+<img width="638" alt="Scherm­afbeelding 2024-02-07 om 13 15 44" src="https://github.com/JalalToufik/Angular-app/assets/112856590/bec1d676-3a2e-4a8b-9932-27350518364e">
+
+* Tenslotte ben ik de article gaan opzetten en stylen en nu is de detailpage dynamisch!
+
+```
+      <img
+        class="listing-photo"
+        [src]="housingLocation?.photo"
+        alt="Exterior photo of {{ housingLocation?.name }}"
+        crossorigin
+      />
+      <section class="listing-description">
+        <h2 class="listing-heading">{{ housingLocation?.name }}</h2>
+        <p class="listing-location">{{ housingLocation?.city }}, {{ housingLocation?.state }}</p>
+      </section>
+      <section class="listing-features">
+        <h2 class="section-heading">About this housing location</h2>
+        <ul>
+          <li>Units available: {{ housingLocation?.availableUnits }}</li>
+          <li>Does this location have wifi: {{ housingLocation?.wifi }}</li>
+          <li>Does this location have laundry: {{ housingLocation?.laundry }}</li>
+        </ul>
+```
+
+![image](https://github.com/JalalToufik/Angular-app/assets/112856590/cad67402-1716-4f3b-aebf-526e68ecfcd8)
 
 
 
