@@ -169,6 +169,11 @@ export class DetailsComponent {
     email: new FormControl('')
   }); 
 ```
+* Volgende stap is connectie maken met de formulier en de FormGroup:
 
+```
+        <form [formGroup]="applyForm">
+
+```
 
 
