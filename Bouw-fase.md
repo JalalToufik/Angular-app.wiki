@@ -126,6 +126,7 @@ export class DetailsComponent {
 ![image](https://github.com/JalalToufik/Angular-app/assets/112856590/9cb7c6ab-e59a-4019-8aac-a1e35c7a1b29)
 
 `housing.service.s`
+![image](https://github.com/JalalToufik/Angular-app/assets/112856590/d6fd01ee-446a-4bfe-bd94-590b21e36058)
 
 
 
