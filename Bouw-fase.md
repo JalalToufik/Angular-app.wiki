@@ -175,5 +175,31 @@ export class DetailsComponent {
         <form [formGroup]="applyForm">
 
 ```
+* Nu moet de `submit-button` werkend maken. Eerst moeten we toegang krijgen op de values van de `FormGroup` op te halen:
+
+```
+<form [formGroup]="applyForm" (submit)="submitApplication()">
+-------------------------------------------------------------
+  submitApplication(){
+    this.housingService.submitApplication(
+      this.applyForm.value.firstName ?? '',
+      this.applyForm.value.lastName ?? '',
+      this.applyForm.value.email ?? ''
+    );
+```
+
+* Nu moet deze functie in de `housing.service.ts` aangemaakt worden.
+
+```
+  submitApplication(firstName: string, lastName: string, email: string) {
+    console.log( firstName, lastName, email);
+  }
+``` 
+
+<img width="362" alt="Scherm­afbeelding 2024-02-07 om 14 57 58" src="https://github.com/JalalToufik/Angular-app/assets/112856590/59196178-7fa5-49c5-b593-abc0a2b863aa">
+<img width="423" alt="Scherm­afbeelding 2024-02-07 om 14 58 11" src="https://github.com/JalalToufik/Angular-app/assets/112856590/ef62706e-5c77-45bc-85ee-32da59a5ed55">
+
+
+
 
 
