@@ -232,8 +232,14 @@ export class DetailsComponent {
     });
   }
 ```
+* Belangrijk is wel dat de JSON-server wel live staat met `json-server --watch db.json `
 
 
+<img width="668" alt="Scherm­afbeelding 2024-02-08 om 09 51 52" src="https://github.com/JalalToufik/Angular-app/assets/112856590/c2a923d3-c01e-4703-8fa1-136a87aa026b">
 
+### 6. Zoekbar werkend maken om te filteren 
+ 
+* Eerst maken we een variable aan in de template door `<input #filter>`.
+* Daarna in de button voegen ik een click handler `<button (click)="filterResults(filter.value)"> ` ( Filter.value heeft toegang naar de HTML element. Door de click handler zetten we de textg value over naar de component class.)
 
 
