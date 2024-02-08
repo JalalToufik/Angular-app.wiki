@@ -223,6 +223,16 @@ export class DetailsComponent {
     
   }
 ```
+* Ook nieuwe parameter in `detail.component.ts`:
+```
+  constructor() {
+    const housingLocationId = Number(this.route.snapshot.params['id']);
+    this.housingService.getHousingLocationById(housingLocationId).then(housingLocation => {
+      this.housingLocation = housingLocation;
+    });
+  }
+```
+
 
 
 
