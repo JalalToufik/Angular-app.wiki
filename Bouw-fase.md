@@ -172,7 +172,7 @@ export class DetailsComponent {
         <form [formGroup]="applyForm">
 
 ```
-* Nu moet de `submit-button` werkend maken. Eerst moeten we toegang krijgen op de values van de `FormGroup` op te halen:
+* Nu moet de `submit-button` werkend maken. Eerst moet ik toegang krijgen op de values van de `FormGroup` op te halen:
 
 ```
 <form [formGroup]="applyForm" (submit)="submitApplication()">
@@ -239,7 +239,33 @@ export class DetailsComponent {
 
 ### 6. Zoekbar werkend maken om te filteren 
  
-* Eerst maken we een variable aan in de template door `<input #filter>`.
+* Eerst maak ik een variable aan in de template door `<input #filter>`.
 * Daarna in de button voegen ik een click handler `<button (click)="filterResults(filter.value)"> ` ( Filter.value heeft toegang naar de HTML element. Door de click handler zetten we de textg value over naar de component class.)
+
+* Nu moeten ik de housingLocationList veranderen aangezien dit de source of truth is in de app voor listing.
+<img width="660" alt="Scherm­afbeelding 2024-02-08 om 10 27 39" src="https://github.com/JalalToufik/Angular-app/assets/112856590/b8be6e00-a6bd-442f-b2a7-ee9540114ffc">
+
+* Daarna updaten ik de component-class:
+<img width="428" alt="Scherm­afbeelding 2024-02-08 om 10 29 46" src="https://github.com/JalalToufik/Angular-app/assets/112856590/d1748e15-fcb4-4198-93c4-73b90335702d">
+
+* In de `constructor` voeg ik een nieuw expression:
+<img width="921" alt="Scherm­afbeelding 2024-02-08 om 10 32 04" src="https://github.com/JalalToufik/Angular-app/assets/112856590/f35bd3e0-a4b0-40af-af21-8bc861458175">
+
+* Vervolgens maak ik een filterResults function:
+
+1. Add code to check for blank text and receive all housing locations: 
+`
+  filterResults(text: string) {
+    if (!text) this.filteredLocationList = this.housingLocationList;
+  }
+`
+
+2. Nu maken een functie voor het echte filteren:
+
+<img width="773" alt="Scherm­afbeelding 2024-02-08 om 10 54 37" src="https://github.com/JalalToufik/Angular-app/assets/112856590/c7c2a906-2002-43d4-a9e0-239e53757ef5">
+
+3. Filter werkt nu op basis van het zoeken op "city:
+
+<img width="536" alt="Scherm­afbeelding 2024-02-08 om 10 56 38" src="https://github.com/JalalToufik/Angular-app/assets/112856590/59a04d3d-43bd-4244-a1d7-b180c9dadb84">
 
 
